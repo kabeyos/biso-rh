@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>BISO RH</title>
+<meta name="claude:search" content="BISO RH, application web de gestion du personnel pour un établissement public en RDC (version MVP). On y pointe ses arrivées, demande et valide des congés, accueille les visiteurs avec un code QR et calcule la paie. Tableau de bord vert et orange, données fictives, changement de rôle. Aussi appelée SIRH, logiciel RH ou gestion du personnel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f1d);--soft:light-dark(#e6f1ef,#15322f);--ink:light-dark(#14302d,#e9f3f1);--mute:light-dark(#4f6563,#a9c2be);--line:light-dark(#c9d6d4,#2c4a47);--teal:light-dark(#0b4f4a,#7fd0c5);--btn:light-dark(#0b4f4a,#7fd0c5);--onbtn:light-dark(#fff,#0a2f2d);--side:#0a2f2d;--or:#d9822b;--ort:light-dark(#8a4a0c,#ffbd7a);--orb:light-dark(#fcf1e4,#3a2a18);--red:light-dark(#a32a1e,#ff9d8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Albert Sans",Calibri,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.08;margin:0;font-weight:800;letter-spacing:-.01em}h2{font-size:20px;margin:0 0 10px;line-height:1.2}p{margin:0 0 10px;max-width:70ch}small,.m{color:var(--mute);font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.b{min-height:44px;padding:8px 16px;border-radius:9px;border:0;background:var(--btn);color:var(--onbtn);font-weight:700}.b.s{background:none;border:1.5px solid var(--line);color:var(--teal)}.b.x{background:none;border:1.5px solid var(--red);color:var(--red)}.b:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;min-height:44px;padding:8px 11px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg)}input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--or)}label{display:block;font-weight:600;font-size:15px}label>*{margin-top:4px;font-weight:400}label.ck{display:flex;gap:10px;align-items:start}label.ck>*{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:#fff;padding:20px 0;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-size:25px;font-weight:800;padding:0 20px}.qui{padding:0 14px}.qui label{font-size:14px;color:#c5d8d5}.qui select{background:#123f3b;color:#fff;border-color:#33625d}
+nav{display:grid}nav a{color:#c5d8d5;text-decoration:none;padding:11px 20px;min-height:44px;border-left:5px solid transparent}nav a[aria-current]{background:#0f5b54;color:#fff;font-weight:700;border-color:var(--or)}nav a:hover{color:#fff}
+.pied{margin-top:auto;padding:0 14px;display:grid;gap:8px;font-size:14px;color:#c5d8d5}.pied button{background:none;border:1px solid #33625d;color:#fff;border-radius:9px;min-height:44px}
+main{padding:28px clamp(16px,3vw,44px) 60px;max-width:1280px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin-bottom:22px}.top>div:first-child{flex:1 1 320px}.act{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.act label{display:grid}.act input,.act select{width:auto}
+.note{background:var(--orb);border-radius:10px;padding:12px 16px;margin-bottom:18px}.note p:last-child{margin:0}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:26px}.k div{background:var(--soft);border-radius:12px;padding:14px 16px}.k b{display:block;font-size:34px;line-height:1.1;color:var(--teal);font-weight:800}.k .o{background:var(--orb)}.k .o b{color:var(--ort)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:30px}section{margin-bottom:30px}
+.bars{display:flex;gap:14px;align-items:end;height:210px;border-bottom:2px solid var(--line)}.bars div{flex:1;display:flex;flex-direction:column;justify-content:end;height:100%;text-align:center;font-weight:700}.bars i{display:block;background:#0f6b63;border-radius:7px 7px 0 0}.bars div:last-child i{background:var(--or)}.jrs{display:flex;gap:14px}.jrs span{flex:1;text-align:center;font-size:14px;color:var(--mute);padding-top:6px}
+.li{list-style:none;margin:0;padding:0}.li li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.li li>div:first-child{flex:1 1 220px}.li a{color:var(--teal);font-weight:700}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:14px;color:var(--mute);font-weight:600;padding:8px 10px 8px 0;border-bottom:2px solid var(--line)}td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}.n{text-align:right;font-variant-numeric:tabular-nums}
+.t{display:inline-block;border-radius:99px;padding:2px 11px;font-size:14px;font-weight:700;background:var(--soft);color:var(--teal);white-space:nowrap}.t.w{background:var(--orb);color:var(--ort)}.t.r{background:none;box-shadow:inset 0 0 0 1.5px var(--red);color:var(--red)}
+.hero{background:#0b4f4a;color:#fff;border-radius:16px;padding:24px;margin-bottom:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;align-items:center}.hero h2{font-size:26px}.hero .b{background:var(--or);color:#1d1204;font-size:19px;min-height:60px;width:100%}.hero p{color:#d5e6e3}
+.code{font-size:clamp(48px,9vw,92px);font-weight:800;letter-spacing:.08em;line-height:1;font-variant-numeric:tabular-nums}.jauge{height:8px;border-radius:9px;background:#ffffff33;overflow:hidden;margin-top:14px}.jauge i{display:block;height:100%;background:var(--or)}
+.qr{background:#fff;padding:12px;border-radius:12px;width:190px;color:#000}.qr svg,.qr img{display:block;width:100%;height:auto}
+form{display:grid;gap:14px}.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
+dialog{border:0;border-radius:16px;padding:24px;width:min(560px,calc(100vw - 24px));max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 70px #0008}dialog::backdrop{background:#031614b0}dialog h2{font-size:24px}.fin{display:flex;gap:10px;justify-content:end;flex-wrap:wrap}.err{color:var(--red);font-weight:700;margin:0}.err:empty{display:none}
+.fiche{width:100%}.fiche td:last-child{text-align:right;font-variant-numeric:tabular-nums}.fiche tr.g td{font-weight:800;font-size:19px;color:var(--teal)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--side);color:#fff;border:2px solid var(--or);padding:12px 20px;border-radius:12px;max-width:92vw;z-index:9}#toast:empty{display:none}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}aside{position:static;height:auto;padding:14px 0 0;gap:10px}.pied{display:flex;padding-bottom:12px;align-items:center;justify-content:space-between}nav{display:flex;overflow-x:auto}nav a{flex:none;border-left:0;border-bottom:4px solid transparent;padding:10px 16px}main{padding-top:20px}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mute);font-size:14px}.stack td:empty{display:none}}
+</style></head><body>
+<div class="app"><aside><div class="logo">BISO RH</div><div class="qui"><label for="persona">Vous êtes (démonstration)<select id="persona"></select></label></div><nav id="nav" aria-label="Menu"></nav><div class="pied"><span id="etat">Connexion…</span><button data-a="apropos">À propos de ce MVP</button></div></aside>
+<main id="main"><h1>Chargement des données…</h1></main></div>
+<dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status"></div>
+<script src="logique.js"></script><script src="app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" async onload="dispatchEvent(new Event('qr'))"></script>
+</body></html>
